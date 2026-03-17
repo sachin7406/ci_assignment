@@ -1,0 +1,53 @@
+
+
+<!-- Include jQuery if it's not already included globally -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+
+        <div class="card shadow p-4">
+            <h3 class="text-center mb-3">Edit Your Location</h3>
+
+            <form id="dealerEditForm">
+
+                <input name="city" class="form-control mb-3" placeholder="City" required>
+
+                <input name="state" class="form-control mb-3" placeholder="State" required>
+
+                <input name="zip" class="form-control mb-3" placeholder="Zip Code" required>
+
+                <button class="btn btn-primary w-100">Update</button>
+            </form>
+
+            <a href="<?php echo base_url('index.php/dealer/dashboard'); ?>" class="btn btn-secondary mt-3 w-100">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+$(document).ready(function(){
+    $("#dealerEditForm").submit(function(e){
+        e.preventDefault();
+
+        $.post("<?php echo base_url('index.php/dealer/update_location_final'); ?>",
+            $(this).serialize(),
+            function(res){
+                res = JSON.parse(res);
+                csrfHash = res.token;
+
+                if(res.status == "success"){
+                    alert("Updated!");
+                    window.location = "<?php echo base_url('index.php/dealer/dashboard'); ?>";
+                } else {
+                    alert("Failed");
+                }
+            }
+        );
+    });
+});
+</script>

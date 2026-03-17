@@ -1,0 +1,80 @@
+<!-- DEALERS LIST TABLE -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">Dealers List</h5>
+    </div>
+    <div class="card-body p-0">
+        <?php if (!empty($dealers)): ?>
+        <table id="dealerTable" class="table table-bordered bg-white">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Dealer Name</th>
+                    <th>Email</th>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>ZIP</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        
+            <tbody>
+                <?php 
+                $i = (($page-1)*$limit) + 1;
+                foreach($dealers as $d): ?>
+                    <tr>
+                        <td><?php echo $i++; ?></td>
+                        <td><?php echo $d['first_name']." ".$d['last_name']; ?></td>
+                        <td><?php echo $d['email']; ?></td>
+                        <td><?php echo $d['city']; ?></td>
+                        <td><?php echo $d['state']; ?></td>
+                        <td><?php echo $d['zip']; ?></td>
+                        <td>
+                            <a href="<?php echo base_url('index.php/employee/edit_dealer/'.$d['id']); ?>" class="btn btn-info btn-sm">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+        
+        <?php else: ?>
+            <div class="p-4">No dealers found.</div>
+        <?php endif; ?>
+    </div>
+</div>
+
+<!-- PAGINATION -->
+<?php 
+$total_pages = ceil($total / $limit); 
+?>
+
+<?php if ($total_pages > 1): ?>
+<nav>
+    <ul class="pagination">
+        <!-- Previous Page -->
+        <?php if($page > 1): ?>
+            <li class="page-item">
+                <a class="page-link" href="?page=<?php echo $page-1; ?>&zip=<?php echo htmlspecialchars($this->input->get('zip')); ?>">Previous</a>
+            </li>
+        <?php endif; ?>
+
+        <!-- Page Numbers -->
+        <?php for($i = 1; $i <= $total_pages; $i++): ?>
+            <li class="page-item <?php echo ($i == $page) ? 'active' : '' ?>">
+                <a class="page-link" href="?page=<?php echo $i; ?>&zip=<?php echo htmlspecialchars($this->input->get('zip')); ?>">
+                    <?php echo $i; ?>
+                </a>
+            </li>
+        <?php endfor; ?>
+
+        <!-- Next Page -->
+        <?php if($page < $total_pages): ?>
+            <li class="page-item">
+                <a class="page-link" href="?page=<?php echo $page+1; ?>&zip=<?php echo htmlspecialchars($this->input->get('zip')); ?>">Next</a>
+            </li>
+        <?php endif; ?>
+    </ul>
+</nav>
+<?php endif; ?>

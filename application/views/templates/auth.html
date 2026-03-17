@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>CI Assignment</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            background: #e9ecef;
+        }
+
+        .center-box {
+            margin: 120px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="center-box">
+        <?php echo isset($content) ? $content : ""; ?>
+    </div>
+    <script>
+        // CSRF Name & Token from server
+        // var csrfName = "<?php echo $this->security->get_csrf_token_name(); ?>";
+        // var csrfHash = "<?php echo $this->security->get_csrf_hash(); ?>";
+
+        // // Auto-inject CSRF token in all AJAX requests
+        // $.ajaxSetup({
+        //     beforeSend: function (xhr, settings) {
+        //         if (settings.type === "POST") {
+        //             if (typeof settings.data === "string") {
+        //                 settings.data += "&" + csrfName + "=" + csrfHash;
+        //             }
+        //             else if (typeof settings.data === "object" && settings.data !== null) {
+        //                 settings.data[csrfName] = csrfHash;
+        //             }
+        //         }
+        //     },
+        //     complete: function (xhr) {
+        //         try {
+        //             var json = JSON.parse(xhr.responseText);
+        //             if (json.token) {
+        //                 csrfHash = json.token;
+        //             }
+        //         } catch (e) { }
+        //     }
+        // });
+    </script>
+
+</body>
+
+</html>

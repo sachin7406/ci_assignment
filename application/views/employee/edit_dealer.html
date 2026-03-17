@@ -1,0 +1,50 @@
+<div class="row justify-content-center">
+    <div class="col-md-5">
+
+        <div class="card shadow p-4">
+
+            <h3 class="text-center mb-3">Edit Dealer</h3>
+
+            <form method="post">
+
+                <input type="text" name="city" value="<?php echo isset($dealer['city']) ? $dealer['city'] : ''; ?>">
+
+                <input type="text" name="state" value="<?php echo isset($dealer['state']) ? $dealer['state'] : ''; ?>">
+
+                <input type="text" name="zip_code"
+                    value="<?php echo isset($dealer['zip_code']) ? $dealer['zip_code'] : ''; ?>">
+
+                <button type="submit">Update</button>
+
+            </form>
+
+            <a href="<?php echo base_url('index.php/employee/dealer_list'); ?>" class="btn btn-secondary mt-3 w-100">
+                Back to Dealer List
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    $("#empDealerEdit").submit(function (e) {
+        e.preventDefault();
+
+        $.post("<?php echo base_url('index.php/employee/update_dealer'); ?>",
+            $(this).serialize(),
+            function (res) {
+                res = JSON.parse(res);
+                csrfHash = res.token;
+
+                if (res.status == "success") {
+                    alert("Dealer Updated!");
+                    window.location = "<?php echo base_url('index.php/employee/dealer_list'); ?>";
+                }
+                else {
+                    alert("Failed to update dealer");
+                }
+            }
+        );
+    });
+</script>

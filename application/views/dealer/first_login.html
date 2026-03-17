@@ -1,0 +1,40 @@
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+
+        <div class="card shadow p-4">
+            <h3 class="text-center">Complete Your Profile</h3>
+
+            <form id="locForm">
+
+                <input name="city" class="form-control mb-3" placeholder="City" required>
+                <input name="state" class="form-control mb-3" placeholder="State" required>
+                <input name="zip" class="form-control mb-3" placeholder="Zip Code" required>
+
+                <button class="btn btn-primary w-100">Save</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+$("#locForm").submit(function(e){
+    e.preventDefault();
+
+    $.post("<?php echo base_url('index.php/dealer/save_location'); ?>",
+        $(this).serialize(),
+        function(res){
+            res = JSON.parse(res);
+            csrfHash = res.token;
+
+            if(res.status == "success"){
+                window.location = "<?php echo base_url('index.php/dealer/dashboard'); ?>";
+            } 
+            else {
+                alert("Failed to update.");
+            }
+        }
+    );
+});
+</script>

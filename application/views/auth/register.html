@@ -1,0 +1,75 @@
+<div class="row justify-content-center">
+    <div class="col-md-5">
+
+        <div class="card shadow p-4">
+            <h3 class="text-center mb-3">Register</h3>
+
+            <form id="regForm" method="post">
+                <!-- <input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" -->
+                <!-- value="<?php echo $this->security->get_csrf_hash(); ?>"> -->
+                <input name="first_name" class="form-control mb-2" placeholder="First Name" required>
+                <input name="last_name" class="form-control mb-2" placeholder="Last Name" required>
+
+                <input id="email" name="email" class="form-control mb-2" placeholder="Email" required>
+
+                <input name="password" type="password" class="form-control mb-2" placeholder="Password" required>
+
+                <select class="form-control mb-3" name="user_type" required>
+                    <option value="Employee">Employee</option>
+                    <option value="Dealer">Dealer</option>
+                </select>
+
+                <button class="btn btn-success w-100">Register</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="<?php echo base_url('index.php/auth/login'); ?>">Back to Login</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    $("#email").blur(function () {
+        let email = $(this).val();
+        if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+            alert("Enter valid email");
+            return;
+        }
+
+        $.post("<?php echo base_url('index.php/auth/check_email'); ?>",
+            { email: email },
+            function (res) {
+                if (res === "exists") {
+                    alert("Email already exists!");
+                    $("#email").val("");
+                }
+            }
+        );
+    });
+
+    $("#regForm").submit(function (e) {
+        e.preventDefault();
+
+        $.ajax({
+            url: "<?php echo base_url('index.php/auth/save_register'); ?>",
+            type: "POST",
+            data: $(this).serialize(),
+            success: function (res) {
+                res = JSON.parse(res);
+
+                if (res.status == "success") {
+                    alert("User Registered Successfully!");
+                    window.location = "<?php echo base_url('index.php/auth/login'); ?>";
+                }
+                else if (res.status == "invalid") {
+                    alert("Validation failed");
+                }
+                else {
+                    alert("Registration failed.");
+                }
+            }
+        });
+    });
+</script>
